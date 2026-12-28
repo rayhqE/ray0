@@ -1,6 +1,6 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
 
-const publicRoutes = ["/sign-in"];
+const publicRoutes = ["/sign-in", "/api/inngest"];
 
 export default clerkMiddleware(async (auth, req) => {
   const path = req.nextUrl.pathname;
