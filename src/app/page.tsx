@@ -1,28 +1,35 @@
-import { GlassNavbar } from "@/components/home/glass-navbar";
+import Link from "next/link";
+import { Ray0Logo } from "@/components/brand/ray0-logo";
 import { HomeBackground } from "@/components/home/home-background";
-// import { ProjectGrid } from "@/components/home/project-grid";
-import { PromptInput } from "@/components/home/prompt-input";
+import { Button } from "@/components/ui/button";
 
 /**
- * Home (dashboard) page.
+ * Public landing page (placeholder).
  *
- * Renders the decorative background, the glass navbar, the main prompt input for
- * starting a new build, and the grid of the user's existing projects.
+ * The dashboard link skips prefetching because that route needs a login.
  */
-export default function Home() {
+export default function LandingPage() {
   return (
     <div className="relative flex min-h-full flex-1 flex-col overflow-hidden">
       <HomeBackground />
-      <GlassNavbar />
-      <main className="flex flex-1 flex-col items-center px-4 pb-16 pt-28">
-        <div className="flex w-full max-w-3xl flex-col items-center gap-8 text-center">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            What do you want to create?
-          </h1>
-          <PromptInput />
-        </div>
-
-        <div className="mt-16 w-full max-w-5xl">{/* <ProjectGrid /> */}</div>
+      <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-6">
+        <Ray0Logo className="gap-2" />
+        <Button asChild variant="outline">
+          <Link href="/sign-in">Log in</Link>
+        </Button>
+      </header>
+      <main className="flex flex-1 flex-col items-center justify-center gap-6 px-4 pb-24 text-center">
+        <h1 className="max-w-2xl text-4xl font-semibold tracking-tight sm:text-5xl">
+          Describe your app. ray0 builds it.
+        </h1>
+        <p className="max-w-md text-muted-foreground">
+          Start with a prompt and turn your idea into a working app.
+        </p>
+        <Button asChild size="lg">
+          <Link href="/dashboard" prefetch={false}>
+            Get started
+          </Link>
+        </Button>
       </main>
     </div>
   );
